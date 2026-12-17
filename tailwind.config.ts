@@ -1,5 +1,15 @@
 import type { Config } from 'tailwindcss';
 
+/** A colour scale whose values each theme sets as CSS variables in app/globals.css. */
+function themed(name: string): Record<string, string> {
+  return Object.fromEntries(
+    [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((shade) => [
+      shade,
+      `rgb(var(--${name}-${shade}) / <alpha-value>)`,
+    ]),
+  );
+}
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,18 +18,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        columbia: {
-          50: '#f0f7ff',
-          100: '#e0efff',
-          200: '#b9dfff',
-          300: '#7cc4ff',
-          400: '#36a5ff',
-          500: '#0c87f2',
-          600: '#006fcf',
-          700: '#0058a7',
-          800: '#004a8a',
-          900: '#003d72',
-        },
+        slate: themed('slate'),
+        columbia: themed('columbia'),
+      },
+      // Only backgrounds: text-white on coloured buttons stays white in every theme.
+      backgroundColor: {
+        white: 'rgb(var(--surface) / <alpha-value>)',
       },
     },
   },

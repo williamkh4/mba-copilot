@@ -20,6 +20,8 @@ import DocumentTree from './components/DocumentTree';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
 import SettingsModal, { loadSettings } from './components/SettingsModal';
+import ThemeToggle from './components/ThemeToggle';
+import ThinkingIndicator from './components/ThinkingIndicator';
 import type {
   ChatResponse,
   ChatSettings,
@@ -899,6 +901,7 @@ export default function Home() {
                 )}
               </div>
             </div>
+            <ThemeToggle />
             <button
               onClick={handleNewChat}
               className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
@@ -1015,11 +1018,7 @@ export default function Home() {
                 {isLoading && (
                   <div className="flex justify-start">
                     <div className="bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
-                      <div className="flex gap-1.5">
-                        <div className="w-2 h-2 bg-slate-400 rounded-full loading-dot" />
-                        <div className="w-2 h-2 bg-slate-400 rounded-full loading-dot" />
-                        <div className="w-2 h-2 bg-slate-400 rounded-full loading-dot" />
-                      </div>
+                      <ThinkingIndicator />
                     </div>
                   </div>
                 )}

@@ -2,15 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colour themes. Each value is "red green blue"; tailwind.config.ts reads them, so
+   classes such as bg-white, text-slate-700 and bg-columbia-600 follow the theme. */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --surface: 255 255 255;
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+  --columbia-50: 240 247 255;
+  --columbia-100: 224 239 255;
+  --columbia-200: 185 223 255;
+  --columbia-300: 124 196 255;
+  --columbia-400: 54 165 255;
+  --columbia-500: 12 135 242;
+  --columbia-600: 0 111 207;
+  --columbia-700: 0 88 167;
+  --columbia-800: 0 74 138;
+  --columbia-900: 0 61 114;
+}
+
+[data-theme='sepia'] {
+  --surface: 251 245 230;
+  --slate-50: 244 236 216;
+  --slate-100: 236 225 200;
+  --slate-200: 224 209 178;
+  --slate-300: 205 187 152;
+  --slate-400: 163 143 110;
+  --slate-500: 128 108 80;
+  --slate-600: 102 83 59;
+  --slate-700: 82 65 45;
+  --slate-800: 62 48 33;
+  --slate-900: 44 33 22;
+  --columbia-50: 243 232 208;
+  --columbia-100: 235 219 188;
+  --columbia-200: 222 199 160;
+  --columbia-300: 205 174 128;
+  --columbia-400: 181 142 92;
+  --columbia-500: 160 116 66;
+  --columbia-600: 139 94 52;
+  --columbia-700: 115 77 42;
+  --columbia-800: 94 63 35;
+  --columbia-900: 74 49 28;
+}
+
+/* The greys run the other way round here: 50 is the darkest, 900 the lightest. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: 28 37 51;
+  --slate-50: 17 24 39;
+  --slate-100: 39 50 68;
+  --slate-200: 51 65 85;
+  --slate-300: 71 85 105;
+  --slate-400: 100 116 139;
+  --slate-500: 148 163 184;
+  --slate-600: 203 213 225;
+  --slate-700: 226 232 240;
+  --slate-800: 241 245 249;
+  --slate-900: 248 250 252;
+  --columbia-50: 22 44 71;
+  --columbia-100: 27 58 94;
+  --columbia-200: 36 80 126;
+  --columbia-300: 58 116 173;
+  --columbia-400: 54 165 255;
+  --columbia-500: 12 135 242;
+  --columbia-600: 0 111 207;
+  --columbia-700: 0 88 167;
+  --columbia-800: 0 74 138;
+  --columbia-900: 0 61 114;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: rgb(var(--slate-900));
+  background: rgb(var(--slate-50));
 }
+
+@layer base {
+  input,
+  textarea,
+  select {
+    background-color: rgb(var(--surface));
+  }
+}
+
+/* Dark theme: coloured text needs to be lighter, and coloured panels darker. */
+[data-theme='dark'] :is(.text-columbia-600, .text-columbia-700, .text-columbia-800,
+  .hover\:text-columbia-600:hover, .hover\:text-columbia-800:hover) { color: #7cc4ff; }
+[data-theme='dark'] :is(.text-red-500, .text-red-600, .text-red-700) { color: #fca5a5; }
+[data-theme='dark'] :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: #fcd34d; }
+[data-theme='dark'] .text-green-600 { color: #86efac; }
+[data-theme='dark'] :is(.bg-red-50, .bg-red-100, .hover\:bg-red-50:hover) { background-color: #3f1d24; }
+[data-theme='dark'] .bg-amber-50 { background-color: #3a2a10; }
+[data-theme='dark'] .bg-blue-50\/50 { background-color: #162c47; }
+[data-theme='dark'] .border-red-200 { border-color: #7f1d1d; }
+[data-theme='dark'] :is(.border-amber-200, .border-amber-300) { border-color: #78500f; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -59,7 +150,10 @@ body {
 }
 
 .markdown-content pre {
-  @apply bg-slate-800 text-slate-100 p-4 rounded-lg overflow-x-auto mb-3;
+  @apply p-4 rounded-lg overflow-x-auto mb-3;
+  /* Code blocks stay dark in every theme. */
+  background: #1e293b;
+  color: #f1f5f9;
 }
 
 .markdown-content pre code {
